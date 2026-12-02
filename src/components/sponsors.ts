@@ -7,6 +7,7 @@
 // footer carousel.
 // Updated with Claude Opus 5.5 (Anthropic), 2026-10-06: sponsor tiers.
 // Updated with Claude Sonnet 5.5 (Anthropic), 2026-10-21: Merck logos.
+// Updated with Claude Sonnet 5.5 (Anthropic), 2026-12-02: Flanders State of the Art (gold).
 export type SponsorTier = "gold" | "silver" | "bronze" | "igem";
 
 export interface Sponsor {
@@ -57,6 +58,11 @@ export const SPONSORS: Sponsor[] = [
     href: "https://reshapebiotech.com/",
     footerZoom: 1.45,
     pageZoom: 1.4,
+    tier: "gold",
+  },
+  {
+    name: "Flanders State of the Art",
+    src: "https://static.igem.wiki/teams/6299/wiki/sponsors/flanders-state-of-the-art.png",
     tier: "gold",
   },
   {
