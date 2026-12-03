@@ -37,3 +37,7 @@ brand-identity-draft.docx
 
 # Images go to static.igem.wiki, never into the repo (GitLab rejects binaries)
 wiki-uploads-pending/
+
+# TEMPORARY local-assets: downloaded copies of static.igem.wiki images for
+# local presenting only (see local-assets/README.md). Never commit them.
+/public/local-assets/

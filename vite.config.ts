@@ -6,6 +6,7 @@ import { remarkAutoReferences } from "./src/mdx/remarkAutoReferences";
 import { rehypeReferences } from "./src/mdx/rehypeReferences";
 import { rehypeSections } from "./src/mdx/rehypeSections";
 import { searchIndexPlugin } from "./src/search/searchIndexPlugin";
+import { localAssetsPlugin } from "./local-assets/localAssetsPlugin"; // TEMPORARY local-assets (see local-assets/README.md)
 
 // https://vitejs.dev/config/
 export default async ({ mode }: ConfigEnv) => {
@@ -33,6 +34,7 @@ export default async ({ mode }: ConfigEnv) => {
       }),
       // Full-text index for the navbar search (see the file for how).
       searchIndexPlugin(),
+      localAssetsPlugin(), // TEMPORARY local-assets: serves downloaded images locally; remove with local-assets/README.md
     ],
   });
 };
