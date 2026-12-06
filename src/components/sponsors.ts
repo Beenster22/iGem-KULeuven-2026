@@ -8,6 +8,7 @@
 // Updated with Claude Opus 5.5 (Anthropic), 2026-10-06: sponsor tiers.
 // Updated with Claude Sonnet 5.5 (Anthropic), 2026-10-21: Merck logos.
 // Updated with Claude Sonnet 5.5 (Anthropic), 2026-12-02: Flanders State of the Art (gold).
+// Updated with Claude Opus 5.5 (Anthropic), 2026-12-06: Flanders logo now points at the uploaded .avif, linked to the Flemish Government site.
 export type SponsorTier = "gold" | "silver" | "bronze" | "igem";
 
 export interface Sponsor {
@@ -62,7 +63,8 @@ export const SPONSORS: Sponsor[] = [
   },
   {
     name: "Flanders State of the Art",
-    src: "https://static.igem.wiki/teams/6299/wiki/sponsors/flanders-state-of-the-art.png",
+    src: "https://static.igem.wiki/teams/6299/wiki/sponsors/state-of-the-art-horizontal-yellow-full-version.avif",
+    href: "https://www.vlaanderen.be/en",
     tier: "gold",
   },
   {
