@@ -230,7 +230,7 @@ const Pages: (Page | Folder)[] = [
     path: "/awards",
     glitter: true,
     component: Awards,
-    lead: "The medals and special prizes we are competing for, why we believe our work merits recognition in each category, and where to find the supporting evidence on our wiki.",
+    lead: "We won a Gold Medal at the iGEM Grand Jamboree 2026 in Paris! Relive some of our moments there.",
     icon: TrophyIcon,
   },
   {
