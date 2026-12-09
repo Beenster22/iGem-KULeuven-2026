@@ -5,7 +5,7 @@
 <span data-wide-text hidden />
 
 {/* Rewritten with Claude Sonnet 5.5 (Anthropic), 2026-12-08 (team request): the page used to argue for each medal and special prize; it is now the team's Gold Medal announcement and photos from the Grand Jamboree in Paris. The old text is in git history. */}
-{/* The six photos are uploaded to static.igem.wiki (wiki/awards/); keep the file names in step with the upload. */}
+{/* The six photos live on static.igem.wiki under wiki/awards/; the file names are the UUIDs the iGEM uploads tool assigned, so keep them in step with that folder. */}
 
 <div className="awards-hero">
 
@@ -13,9 +13,15 @@
   <Medal tier="gold" />
 </div>
 
-<p className="awards-hero-text">
-  We are proud to announce that our team was awarded a Gold Medal at the iGEM Grand Jamboree 2026 in Paris! For us, this medal is a reward for a year of hard work, late nights in the lab and great teamwork. We are very grateful to everyone who supported us along the way.
-</p>
+{/* Fixed with Claude Opus 5 (Anthropic), 2026-12-09: this was a <p>, but MDX
+    wraps the text inside it in a paragraph of its own, so the browser saw a <p>
+    nested in a <p> and React logged a hydration error. A <div> holds the
+    paragraph legally; .awards-hero-text p zeroes its margin (see App.css). */}
+<div className="awards-hero-text">
+
+We are proud to announce that our team was awarded a Gold Medal at the iGEM Grand Jamboree 2026 in Paris! For us, this medal is a reward for a year of hard work, late nights in the lab and great teamwork. We are very grateful to everyone who supported us along the way.
+
+</div>
 
 </div>
 
@@ -28,32 +34,32 @@ Below you can relive some of the moments we got to experience in Paris: presenti
 <div className="paris-gallery">
 
 <ZoomableImage
-  src="https://static.igem.wiki/teams/6299/wiki/awards/paris-seine-crowd.jpg"
+  src="https://static.igem.wiki/teams/6299/wiki/awards/b3e5df92-e613-4a8c-86d1-7415896a6baa.avif"
   alt="A crowd of people gathered at night on the banks of the Seine, next to a lit-up bridge in Paris."
 />
 
 <ZoomableImage
-  src="https://static.igem.wiki/teams/6299/wiki/awards/paris-team-selfie-1.jpg"
-  alt="Team members and a judge smiling together in a group selfie in front of a screen showing the EMPOWER logo."
+  src="https://static.igem.wiki/teams/6299/wiki/awards/41be00a1-d3c5-4c71-a692-748faeb8d7d2.avif"
+  alt="Team members smiling together in a group selfie in front of a screen showing the EMPOWER logo."
 />
 
 <ZoomableImage
-  src="https://static.igem.wiki/teams/6299/wiki/awards/paris-team-selfie-2.jpg"
+  src="https://static.igem.wiki/teams/6299/wiki/awards/edac948d-7248-4c9c-aa88-32cc68b5eae5.avif"
   alt="Team members squeezing into a group selfie in the expo hall."
 />
 
 <ZoomableImage
-  src="https://static.igem.wiki/teams/6299/wiki/awards/paris-chalkboard.jpg"
+  src="https://static.igem.wiki/teams/6299/wiki/awards/639eae44-3c09-420e-8470-77c936224ba7.avif"
   alt="A chalkboard with the word Empower written in orange chalk between messages from other teams."
 />
 
 <ZoomableImage
-  src="https://static.igem.wiki/teams/6299/wiki/awards/paris-gold-medal-team.jpg"
+  src="https://static.igem.wiki/teams/6299/wiki/awards/0c18b9aa-8de9-45e3-8e29-52926f9f56bf.avif"
   alt="The EMPOWER team in purple hoodies holding the Gold Medal in front of the iGEM Grand Jamboree stage."
 />
 
 <ZoomableImage
-  src="https://static.igem.wiki/teams/6299/wiki/awards/paris-judging-zone.jpg"
+  src="https://static.igem.wiki/teams/6299/wiki/awards/c241f184-a445-4c2d-9473-dbc63876ea93.avif"
   alt="The EMPOWER team posing in front of the Judging Zone arch at the Grand Jamboree."
 />
 

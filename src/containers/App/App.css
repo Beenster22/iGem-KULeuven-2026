@@ -19384,6 +19384,12 @@ img.visual-abstract-img {
   text-align: center;
 }
 
+/* The text itself is the paragraph MDX makes inside .awards-hero-text
+   (see awards.mdx); the hero spaces its children with its own flex gap. */
+.awards-hero-text p {
+  margin: 0;
+}
+
 .paris-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

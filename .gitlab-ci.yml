@@ -1,5 +1,15 @@
 image: node:22
 
+# Generated with Claude Opus 5 (Anthropic), 2026-12-09
+# Purpose: the build was killed with exit code 137 (SIGKILL from the
+# runner's OOM killer) while Vite was rendering chunks. Node sizes its
+# default heap from the host machine, not from the container's memory
+# limit, so it grew past that limit and got killed. The build itself
+# completes inside a 1 GB heap, so 2 GB is a generous cap that keeps V8
+# collecting garbage well before the runner runs out.
+variables:
+  NODE_OPTIONS: "--max-old-space-size=2048"
+
 pages:
   stage: build
   cache:

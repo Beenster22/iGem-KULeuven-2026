@@ -14,6 +14,14 @@ export default async ({ mode }: ConfigEnv) => {
   const mdx = (await import("@mdx-js/rollup")).default;
 
   return defineConfig({
+    build: {
+      // Added with Claude Opus 5 (Anthropic), 2026-12-09: reporting gzip
+      // sizes compresses every emitted chunk in memory purely to print a
+      // column, which is the most expensive part of "rendering chunks" on
+      // the memory-limited GitLab runner. Turning it off makes the build
+      // leaner and faster; it changes nothing about the output.
+      reportCompressedSize: false,
+    },
     base: process.env.GITHUB_PAGES ? "/iGem-KULeuven-2026/" : `/${stringToSlug(env.VITE_TEAM_NAME)}/`,
     server: {
       port: Number(process.env.PORT) || 5173,
