@@ -1,9 +1,10 @@
 // Generated with Claude Opus 5.5 (Anthropic), 2026-10-21
 // Purpose: the "Why the gap exists" reasons in the Legislators & Advocates
-// section of the Human Practices page, as numbered cards one under the
-// other (team request, after a "Point 1 / 2 / 3" infographic): a coloured
-// tab on the left with the reason's name and number, then the icon and the
-// write-up. One colour per card from the site palette — teal, plum, pink.
+// section of the Human Practices page, as cards one under the other
+// (team request, after a "Point 1 / 2 / 3" infographic): a coloured tab on
+// the left with the reason's name and icon, then the write-up. Edited
+// 2026-12-09 (team request): the icon replaces the number in the tab.
+// One colour per card from the site palette — teal, plum, pink.
 // On narrow screens the tab moves to the top of the card.
 import { ReactNode } from "react";
 
@@ -47,12 +48,11 @@ export function GapReason({ title, icon, children }: GapReasonProps) {
     <li className="gap-reason">
       <div className="gap-reason-head">
         <span className="gap-reason-title">{title}</span>
-        <span className="gap-reason-number" aria-hidden="true" />
-      </div>
-      <div className="gap-reason-body">
         <svg className="gap-reason-icon" viewBox="0 0 24 24" aria-hidden="true">
           {ICONS[icon]}
         </svg>
+      </div>
+      <div className="gap-reason-body">
         {children}
       </div>
     </li>

@@ -10430,9 +10430,10 @@ img.hp-no-photo {
 
 /* Generated with Claude Opus 5.5 (Anthropic), 2026-10-21: the "Why the gap
    exists" cards (GapReasons.tsx) — a coloured header tab with the reason's
-   name and a numbered circle on the left, the icon and write-up on the
-   right, one card under the other. Teal, plum and pink in turn; below
-   576px the tab sits on top of the card instead. */
+   name and icon on the left, the write-up on the right, one card under
+   the other (edited 2026-12-09: the icon replaced a numbered circle).
+   Teal, plum and pink in turn; below 576px the tab sits on top of the
+   card instead. */
 .gap-reasons {
   display: grid;
   grid-template-columns: 1fr;
@@ -10440,14 +10441,12 @@ img.hp-no-photo {
   margin: 1.5rem 0;
   padding: 0;
   list-style: none;
-  counter-reset: gap-reason;
 }
 
 .gap-reason {
   --gr-head-bg: var(--color-interactive);
   --gr-head-text: #fff;
   display: flex;
-  counter-increment: gap-reason;
 }
 
 .gap-reason:nth-child(3n + 2) {
@@ -10486,18 +10485,6 @@ img.hp-no-photo {
   letter-spacing: 0.03em;
 }
 
-.gap-reason-number::before {
-  content: counter(gap-reason);
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
 .gap-reason-body {
   display: flex;
   flex: 1;
@@ -10520,10 +10507,10 @@ img.hp-no-photo {
 .gap-reason-icon {
   display: block;
   flex-shrink: 0;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.6rem;
+  height: 2.6rem;
   fill: none;
-  stroke: var(--gr-head-bg);
+  stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;

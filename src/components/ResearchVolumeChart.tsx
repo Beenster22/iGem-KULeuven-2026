@@ -11,6 +11,10 @@ interface ResearchVolumeChartProps {
   includeUs?: boolean;
 }
 
+// Left out of the chart (still in the data file): the Holy See has no papers
+// on either condition, so it only added an empty slot.
+const EXCLUDED = new Set(["Holy See (Vatican)"]);
+
 const WIDTH = 900;
 const HEIGHT = 460;
 const MARGIN = { top: 16, right: 8, bottom: 148, left: 64 };
@@ -27,7 +31,8 @@ function tickStep(max: number) {
 }
 
 export function ResearchVolumeChart({ includeUs = false }: ResearchVolumeChartProps) {
-  const rows = includeUs ? [...EUROPE_PAPER_COUNTS, US_PAPER_COUNT] : EUROPE_PAPER_COUNTS;
+  const europe = EUROPE_PAPER_COUNTS.filter((row) => !EXCLUDED.has(row.country));
+  const rows = includeUs ? [...europe, US_PAPER_COUNT] : europe;
   const dataMax = Math.max(...rows.map((row) => Math.max(row.pmos, row.sle)));
   const step = tickStep(dataMax);
   const yMax = Math.ceil(dataMax / step) * step;
